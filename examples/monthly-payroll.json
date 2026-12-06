@@ -1,0 +1,22 @@
+{
+  "period": { "year": 2026, "month": 1 },
+  "employee": {
+    "basicSalary": 12000,
+    "allowances": [
+      { "name": "housing", "nameAr": "بدل سكن", "amount": 2000 },
+      { "name": "transport", "nameAr": "بدل انتقال", "amount": 600 }
+    ]
+  },
+  "attendance": {
+    "absentDays": 1,
+    "lateMinutes": 45,
+    "graceMinutes": 15
+  },
+  "overtime": {
+    "dayHours": 6,
+    "nightHours": 4,
+    "restDayHours": 0,
+    "holidayHours": 0
+  },
+  "advances": [{ "description": "advance", "amount": 1000 }]
+}

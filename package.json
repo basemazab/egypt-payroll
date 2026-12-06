@@ -1,0 +1,52 @@
+{
+  "name": "egypt-payroll",
+  "version": "0.1.0",
+  "description": "Egyptian payroll engine: social insurance, salary tax, overtime, absence and lateness deductions, advances and end-of-service gratuity, with every rate and bracket kept as a sourced, dated rule.",
+  "keywords": [
+    "egypt",
+    "payroll",
+    "salary",
+    "hr",
+    "tax",
+    "social-insurance",
+    "payroll-calculator"
+  ],
+  "license": "MIT",
+  "author": "Basem Azab",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./rules": {
+      "types": "./dist/rules/index.d.ts",
+      "import": "./dist/rules/index.js"
+    }
+  },
+  "bin": {
+    "egypt-payroll": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.ar.md",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.ts",
+    "example": "node src/cli.ts examples/monthly-payroll.json",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

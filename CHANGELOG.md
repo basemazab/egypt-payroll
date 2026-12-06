@@ -24,4 +24,4 @@ set is a minor release, a corrected rate is a patch.
   154, 241 and 172).
 - Rule sets with per-number sources, `validateRules`, and `getRules` that fails
   loudly for a year with no rule set.
-- CLI, English and Arabic documentation, GitHub Actions CI on Node 20, 22 and 24.
+- CLI, English and Arabic documentation, GitHub Actions CI on Node 22 and 24.

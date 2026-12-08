@@ -1,6 +1,6 @@
 {
   "name": "egypt-payroll",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Egyptian payroll engine: social insurance, salary tax, overtime, absence and lateness deductions, advances and end-of-service gratuity, with every rate and bracket kept as a sourced, dated rule.",
   "keywords": [
     "egypt",
@@ -12,7 +12,11 @@
     "payroll-calculator"
   ],
   "license": "MIT",
-  "author": "Basem Azab",
+  "author": {
+    "name": "Basem Azab",
+    "email": "basemazab39@gmail.com",
+    "url": "https://github.com/basemazab"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -48,5 +52,13 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "typescript": "^5.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/basemazab/egypt-payroll.git"
+  },
+  "homepage": "https://github.com/basemazab/egypt-payroll#readme",
+  "bugs": {
+    "url": "https://github.com/basemazab/egypt-payroll/issues"
   }
 }

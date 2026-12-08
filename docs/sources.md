@@ -2,7 +2,40 @@
 
 Checked on 6 December 2026. Each rule set carries its own `sources` array with
 these ids, so `validateRules` and the tests can check that a number never
-travels without its source.
+travels without its source. The id index below was added on 8 December 2026, so
+a reader can go from a number in the code to the paragraph that backs it here.
+
+## Rule sets at a glance
+
+| Rule set | File | Applies to | Insurable wage limits | Income tax |
+| --- | --- | --- | --- | --- |
+| `eg-2025` | `src/rules/egypt-2025.ts` | 1 Jan 2025 - 31 Dec 2025 | 2,300 / 14,500 EGP | brackets and 20,000 EGP exemption as replaced by Law 7/2024 |
+| `eg-2026` | `src/rules/egypt-2026.ts` | 1 Jan 2026 - 31 Dec 2026 | 2,700 / 16,700 EGP | same |
+
+`getRules(year)` throws for a year no rule set covers rather than carrying the
+newest numbers forward, and `docs/adding-a-year.md` is the checklist for adding
+one.
+
+## Source ids
+
+Every entry in a rule set's `sources` array carries an `id`. `test/rules.test.ts`
+fails if an id has no URL or is not named in this file.
+
+| id | What it pins | Publisher and reference |
+| --- | --- | --- |
+| `law-148-2019` | Old-age branch 12% employer / 9% insured, one point every seven years, capped at 26% for the branch | Social Insurance and Pensions Law 148/2019, Art. 19 |
+| `nosi-caps-2026` | Insurable wage 2,700 / 16,700 EGP from 1 January 2026 | NOSI news release, 30 November 2025 |
+| `nosi-caps-2025` | Insurable wage 2,300 / 14,500 EGP for 2025 | NOSI / State Information Service, January 2025 |
+| `deloitte-si-rates` | Employee 11%, employer 18.75% (21% for managers in the commercial register) | Deloitte Middle East, contribution rate table |
+| `income-tax-art-8` | The seven brackets, and annual net income rounded down to the nearest 10 EGP | Income Tax Law 91/2005, Art. 8 as replaced by Law 7/2024 |
+| `income-tax-art-13` | 20,000 EGP annual personal exemption | Art. 13(1) of the same law |
+| `eta-salary-faq` | How salary tax is computed: annualise, deduct the exemption and the employee's insurance share, then apply the brackets | Egyptian Tax Authority FAQ |
+| `labor-law-117` | 8 hours a day, 48 hours a week | Labour Law 14/2025, Art. 117 |
+| `labor-law-121` | Overtime +35% by day and +70% at night, rest-day work, 12-hour presence ceiling | Art. 121 |
+| `labor-law-154` | One month of wage per year for a fixed-term contract ended by the employer | Art. 154 |
+| `labor-law-172` | Half a month per year for the first five years, a full month after, beyond age 60 | Art. 172 |
+| `law-156-2002` | Emergency Benefits Fund, 1% of the insurable wage on the employer (off by default) | Law 156/2002, cited from a payroll reference |
+| `martyrs-fund` | 0.05% of gross salary deducted from the employee (off by default) | Payroll reference, secondary |
 
 ## Social insurance
 

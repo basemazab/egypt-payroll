@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { builtInRules, getRules, validateRules } from '../src/rules/index.ts';
 import { egypt2026 } from '../src/rules/egypt-2026.ts';
 
@@ -53,5 +54,17 @@ test('every rate in a rule set carries a source id that exists', () => {
   }
   for (const source of egypt2026.sources) {
     assert.match(source.url, /^https?:\/\//, `source ${source.id} needs a URL`);
+  }
+});
+
+test('every source id in every rule set is named in docs/sources.md', () => {
+  const doc = readFileSync(new URL('../docs/sources.md', import.meta.url), 'utf8');
+  for (const rules of builtInRules) {
+    for (const source of rules.sources) {
+      assert.ok(
+        doc.includes(source.id),
+        `${rules.id}: source ${source.id} is not named in docs/sources.md`,
+      );
+    }
   }
 });
